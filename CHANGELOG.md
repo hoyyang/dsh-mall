@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.4 — 2026-09-16
+
+- **技能文件卸载清理时序修复（host 侧）**：重装配是「新代先 apply、旧代后 dispose」，原先 dispose 立即删技能文件会把仍在用的 /dsh-mall 技能删掉。现改为延迟 1500ms 清理 + 二次校验（仍在装配清单则跳过；文件内容被用户改过则保留），新增 stillInstalled 读 profiles bundles/dependencies 与超级注入器 registry 判定。与 dsh-glm / dsh-code-graph 同款模式。
+
 ## 1.8.3 — 2026-08-27
 
 - **实用证据解析器 V3（evidence-oracle 重写）**：`readme-signals.mjs` 作为 README 证据唯一解析器（capability/usage/usecase/output/reliability 五语义族 + io/code/media 结构性证据），经三轮对抗评审-修复循环（13 项灌水/绕过向量全部封堵并钉死回归，解析器 161/161、mall 23/23、500 项目扰动重放通过）；`readme_practical.parser_revision = 3`，索引全量 13,342 插件 r3 证据已上线。

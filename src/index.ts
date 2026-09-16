@@ -5,7 +5,7 @@
  * find_dsh_mall_plugin tool, and provisions the /dsh-mall skill.
  */
 
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
 import { mountMarketRoutes, type MarketHost } from './routes.ts'
@@ -65,10 +65,50 @@ function ensureSkill(profile: string): () => void {
     }
   } catch { /* 技能落盘失败不影响商场主体 */ }
   return () => {
-    try {
-      if (existsSync(file)) rmSync(file)
-    } catch { /* 忽略 */ }
+    // 卸载清理的时序陷阱（与 dsh-glm / dsh-code-graph 同款）：重装配是「新代先 apply、
+    // 旧代后 dispose」，立即删除会把仍在用的技能文件删掉。延迟一拍 + 二次校验，并且
+    // 只在「内容仍是我们写的那份」时才删——用户改过的技能文件一律保留。
+    const timer = setTimeout(() => {
+      try {
+        if (stillInstalled(home)) return
+        if (!existsSync(file)) return
+        if (readFileSync(file, 'utf8') !== SKILL_MARKDOWN) return
+        rmSync(file)
+      } catch { /* 忽略 */ }
+    }, 1500)
+    if (typeof timer.unref === 'function') timer.unref()
   }
+}
+
+/**
+ * 本插件是否仍列在装配清单里（profile 的 bundles/dependencies 或超级注入器 registry）。
+ *
+ * 卸载清理只在「确属卸载」时才删用户可见产物（预设目录 / 技能文件）：重装配时清单里
+ * 仍然有本插件，真卸载时它已被移除。清单读不到时按「仍安装」处理——宁可留下一个
+ * 文件，也不能把正在用的资产删掉。
+ * @param dshHome - harness home（DSH_HOME 或 ~/.dsh）。
+ * @returns true 表示清单里仍有 dsh-mall。
+ */
+function stillInstalled(dshHome: string): boolean {
+  try {
+    for (const dir of readdirSync(join(dshHome, 'profiles'))) {
+      try {
+        const pkg = JSON.parse(readFileSync(join(dshHome, 'profiles', dir, 'package.json'), 'utf8')) as {
+          dsh?: { profile?: { bundles?: string[] } }
+          dependencies?: Record<string, string>
+        }
+        if ((pkg.dsh?.profile?.bundles ?? []).includes('dsh-mall')) return true
+        if (pkg.dependencies !== undefined && Object.prototype.hasOwnProperty.call(pkg.dependencies, 'dsh-mall')) return true
+      } catch { /* 跳过无法解析的 profile */ }
+    }
+  } catch {
+    return true
+  }
+  try {
+    const reg = JSON.parse(readFileSync(join(dshHome, 'super-injector', 'registry.json'), 'utf8')) as { name?: string }[]
+    if (Array.isArray(reg) && reg.some((row) => typeof row?.name === 'string' && row.name.includes('dsh-mall'))) return true
+  } catch { /* 无 registry 视为未注册 */ }
+  return false
 }
 
 export function apply(ctx: Context, config?: Config): void {
