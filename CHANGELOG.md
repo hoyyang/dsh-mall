@@ -1,6 +1,8 @@
 # Changelog
 
-## 1.8.4 — 2026-09-16
+## 1.8.5 — 2026-09-21
+
+- **README 证据化重构（文档轮，无代码行为变化）**：按 dsh-mall 五维评分 V3 解析器口径重组双语 README——功能一览扩至 16 条、新增「使用场景」10 条、「使用指南」改为 10 步动词开头操作 + 4 个会话调用示例 + 输入/输出对照表 8 行、新增「运行效果」8 条与「可靠性与边界」10 条；界面导览保留全部截图。README.md / README.en.md 同步镜像。
 
 - **技能文件卸载清理时序修复（host 侧）**：重装配是「新代先 apply、旧代后 dispose」，原先 dispose 立即删技能文件会把仍在用的 /dsh-mall 技能删掉。现改为延迟 1500ms 清理 + 二次校验（仍在装配清单则跳过；文件内容被用户改过则保留），新增 stillInstalled 读 profiles bundles/dependencies 与超级注入器 registry 判定。与 dsh-glm / dsh-code-graph 同款模式。
 
