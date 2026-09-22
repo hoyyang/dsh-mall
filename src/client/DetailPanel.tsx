@@ -254,6 +254,14 @@ export function DetailPanel(props: {
   const { t, entry, langChoice } = props
   // v1.7.54：删除详情页语言按钮——readmeLang 一律跟随全店语言 langChoice
   const { hit: readme, retry: retryReadme } = useReadme(entry, langChoice)
+  // v1.8.6：MarkdownText 的 labels 契约（宿主 rc.8+ 必需；见下方渲染处注释）
+  const mdLabels = useMemo(
+    () => ({
+      code: { copyLabel: t('mdCopyCode'), copiedLabel: t('mdCopiedCode') },
+      footnotes: t('mdFootnotes'),
+    }),
+    [t, langChoice],
+  )
   // v1.7.53：打标简介优先（LLM 多语言一句话），其次索引 README.<lang> 首段，最后英文兜底
   const desc = (entry.tagDescriptions?.[langChoice] && entry.tagDescriptions[langChoice] !== '')
     ? entry.tagDescriptions[langChoice]
@@ -588,7 +596,17 @@ export function DetailPanel(props: {
               </div>
             )}
             {readme.status === 'ok' && (
-              <div className="pcm-detail-md"><MarkdownText text={readme.text} /></div>
+              <div className="pcm-detail-md">
+                {/* v1.8.6 闪退修复：宿主 rc.8+ 把 codeLabels 改名 labels 且不再内置默认——
+                    不传 labels 时渲染 code 块直读 labels.code.copyLabel 抛 TypeError（详情页闪退根因）。
+                    双传兼容新旧宿主：≤rc.7 读 codeLabels，rc.8+ 读 labels，未识别 prop 被忽略。
+                    labels 按 locale 记忆化保持引用稳定（新宿主渲染缓存按引用失效）。 */}
+                <MarkdownText
+                  text={readme.text}
+                  codeLabels={mdLabels.code}
+                  {...({ labels: mdLabels } as Record<string, unknown>)}
+                />
+              </div>
             )}
           </div>
         </div>

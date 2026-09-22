@@ -1,6 +1,8 @@
 # Changelog
 
-## 1.8.5 — 2026-09-21
+## 1.8.6 — 2026-09-21
+
+- **详情页闪退修复（host rc.8+ 兼容）**：新版宿主把 MarkdownText 的 `codeLabels` 改名为 `labels` 且不再内置默认值——不传时渲染 code 块直读 `labels.code.copyLabel` 抛 TypeError，详情面板整块崩溃（错误边界隔离为整页空白）。现双传 `codeLabels`（≤rc.7）+ `labels`（rc.8+）双宿主兼容；labels 含代码块复制按钮与脚注标题三键（mdCopyCode/mdCopiedCode/mdFootnotes），其余语言走英文兜底。
 
 - **README 证据化重构（文档轮，无代码行为变化）**：按 dsh-mall 五维评分 V3 解析器口径重组双语 README——功能一览扩至 16 条、新增「使用场景」10 条、「使用指南」改为 10 步动词开头操作 + 4 个会话调用示例 + 输入/输出对照表 8 行、新增「运行效果」8 条与「可靠性与边界」10 条；界面导览保留全部截图。README.md / README.en.md 同步镜像。
 

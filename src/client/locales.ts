@@ -211,6 +211,10 @@ export const en: Record<string, string> = {
   readmeLoading: 'Loading README…',
   readmeFailed: 'README unavailable.',
   readmeRetry: 'Retry',
+  // v1.8.6：宿主 rc.8+ MarkdownText 的代码块复制按钮/脚注标题标签（labels prop）
+  mdCopyCode: 'Copy',
+  mdCopiedCode: 'Copied',
+  mdFootnotes: 'Footnotes',
   verifiedReport: 'Verification report',
   discCloud: 'Cloud',
   discCloudNone: 'No cloud services',
@@ -519,6 +523,10 @@ export const zh: Record<string, string> = {
   readmeLoading: '正在加载 README…',
   readmeFailed: 'README 加载失败。',
   readmeRetry: '重试',
+  // v1.8.6：宿主 rc.8+ MarkdownText 的代码块复制按钮/脚注标题标签（labels prop）
+  mdCopyCode: '复制',
+  mdCopiedCode: '已复制',
+  mdFootnotes: '脚注',
   verifiedReport: '验证报告',
   discCloud: '云服务',
   discCloudNone: '无云服务',
