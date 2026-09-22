@@ -250,6 +250,9 @@ const en = {
 	readmeLoading: "Loading README…",
 	readmeFailed: "README unavailable.",
 	readmeRetry: "Retry",
+	mdCopyCode: "Copy",
+	mdCopiedCode: "Copied",
+	mdFootnotes: "Footnotes",
 	verifiedReport: "Verification report",
 	discCloud: "Cloud",
 	discCloudNone: "No cloud services",
@@ -557,6 +560,9 @@ const zh = {
 	readmeLoading: "正在加载 README…",
 	readmeFailed: "README 加载失败。",
 	readmeRetry: "重试",
+	mdCopyCode: "复制",
+	mdCopiedCode: "已复制",
+	mdFootnotes: "脚注",
 	verifiedReport: "验证报告",
 	discCloud: "云服务",
 	discCloudNone: "无云服务",
@@ -3193,6 +3199,13 @@ function BackToTop(props) {
 function DetailPanel(props) {
 	const { t, entry, langChoice } = props;
 	const { hit: readme, retry: retryReadme } = useReadme(entry, langChoice);
+	const mdLabels = (0, react.useMemo)(() => ({
+		code: {
+			copyLabel: t("mdCopyCode"),
+			copiedLabel: t("mdCopiedCode")
+		},
+		footnotes: t("mdFootnotes")
+	}), [t, langChoice]);
 	const desc = entry.tagDescriptions?.[langChoice] && entry.tagDescriptions[langChoice] !== "" ? entry.tagDescriptions[langChoice] : langChoice !== "en" && entry.descriptions?.[langChoice] ? entry.descriptions[langChoice] : entry.description;
 	const disclosure = entry.disclosure;
 	const discLines = (0, react.useMemo)(() => disclosure == null ? [] : disclosureSummary(disclosure, t), [disclosure, t]);
@@ -3756,7 +3769,11 @@ function DetailPanel(props) {
 								}),
 								readme.status === "ok" && /* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 									className: "pcm-detail-md",
-									children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.MarkdownText, { text: readme.text })
+									children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.MarkdownText, {
+										text: readme.text,
+										codeLabels: mdLabels.code,
+										labels: mdLabels
+									})
 								})
 							]
 						})

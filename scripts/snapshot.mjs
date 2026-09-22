@@ -180,12 +180,43 @@ export function assertNoPracticalDowngrade(current, candidate) {
   }
 }
 
+// v1.8.6 发布脱敏：快照里第三方作者写在描述/安装命令里的邮箱、手机号、证件号、
+// 本机路径、内网 IP 一律打码——发布物不携带第三方 PII（正则与 sanitize-check 规则对齐）。
+const REDACTIONS = [
+  [/[A-Za-z0-9._%+-]+@(?!\d)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g, '[email]'],
+  [/(?<!\d)1[3-9]\d{9}(?!\d)/g, '[phone]'],
+  [/(?<!\d)\d{17}[\dXx](?!\d)/g, '[id]'],
+  [/(?<![A-Za-z0-9])\/(?:Users|home)\/[A-Za-z0-9._-]+/g, '~/'],
+  [/(?<!\d)(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3})(?!\d)/g, '[ip]'],
+]
+
+function redactText(s) {
+  let out = s
+  for (const [re, sub] of REDACTIONS) out = out.replace(re, sub)
+  return out
+}
+
+function redactTree(node) {
+  if (typeof node === 'string') return node
+  if (Array.isArray(node)) return node.map((v) => redactTree(v))
+  if (node && typeof node === 'object') {
+    const out = {}
+    for (const [k, v] of Object.entries(node)) {
+      if (k === 'description' && typeof v === 'string') out[k] = redactText(v)
+      else if (k === 'cmds' && Array.isArray(v)) out[k] = v.map((x) => (typeof x === 'string' ? redactText(x) : x))
+      else out[k] = redactTree(v)
+    }
+    return out
+  }
+  return node
+}
+
 function writeSnapshotOutputs(registry, known) {
   let current = null
   try { current = JSON.parse(readFileSync(SNAPSHOT_FILE, 'utf8')) } catch { /* first snapshot */ }
   assertNoPracticalDowngrade(current, registry)
-  writeFileSync(SNAPSHOT_FILE, JSON.stringify(registry))
-  writeFileSync(join(DATA, 'awesome-known.json'), JSON.stringify(known, null, 2))
+  writeFileSync(SNAPSHOT_FILE, JSON.stringify(redactTree(registry)))
+  writeFileSync(join(DATA, 'awesome-known.json'), JSON.stringify(redactTree(known), null, 2))
 }
 
 async function main() {

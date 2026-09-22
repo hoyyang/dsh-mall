@@ -1,0 +1,582 @@
+[
+ {
+  "id": "S6-凭据",
+  "match": "token = props.token;"
+ },
+ {
+  "id": "S1-手机号",
+  "match": "13071301808"
+ },
+ {
+  "id": "S1-手机号",
+  "match": "13867806343"
+ },
+ {
+  "id": "S2-公司",
+  "match": "Xiaomi"
+ },
+ {
+  "id": "S2-公司",
+  "match": "小米"
+ },
+ {
+  "id": "S2-公司",
+  "match": "xiaomi"
+ },
+ {
+  "id": "S1-手机号",
+  "match": "13067381632"
+ },
+ {
+  "id": "S1-手机号",
+  "match": "17861102832"
+ },
+ {
+  "id": "S1-手机号",
+  "match": "18126295767"
+ },
+ {
+  "id": "S1-手机号",
+  "match": "18166089606"
+ },
+ {
+  "id": "S1-手机号",
+  "match": "16512354554"
+ },
+ {
+  "id": "S1-证件号",
+  "match": "212321414321413231"
+ },
+ {
+  "id": "S2-公司",
+  "match": "HyperOS"
+ },
+ {
+  "id": "S2-公司",
+  "match": "hyperos"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "token: token.trim()"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "token = Math.random().toString(36).slice(2,"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "TOKEN = process.env.DSHM_GITHUB_TOKEN"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "token = props.token"
+ },
+ {
+  "id": "G1-历史作者",
+  "match": "hoyyang <hoyyang@users.noreply.github.com>"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/sepinetam"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "sepinetam@gmail.com"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/user"
+ },
+ {
+  "id": "S3-内网IP",
+  "match": "10.0.2.2"
+ },
+ {
+  "id": "S2-公司",
+  "match": "MIUI"
+ },
+ {
+  "id": "S3-内网IP",
+  "match": "192.168.1.20"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "git@github.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "govulncheck@v1.6.0"
+ },
+ {
+  "id": "S4-内链",
+  "match": "feishu.cn"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/you"
+ },
+ {
+  "id": "S3-内网IP",
+  "match": "192.168.1.244"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/bob"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/runner"
+ },
+ {
+  "id": "S4-内链",
+  "match": "larkoffice.com"
+ },
+ {
+  "id": "S1-手机号",
+  "match": "13812345678"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "zhangsan@example.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "miaoqichuan@hotmail.com"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/node"
+ },
+ {
+  "id": "S4-内链",
+  "match": "larksuite.com"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/me"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/me"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "jen.hs@outlook.com"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/pi"
+ },
+ {
+  "id": "S3-内网IP",
+  "match": "100.64.0.2"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "TOKEN=your-token"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/admin"
+ },
+ {
+  "id": "S1-手机号",
+  "match": "13866591135"
+ },
+ {
+  "id": "S3-内网IP",
+  "match": "192.168.0.0"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/you"
+ },
+ {
+  "id": "S3-内网IP",
+  "match": "192.168.1.0"
+ },
+ {
+  "id": "S1-证件号",
+  "match": "202608133840616378"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "deepseek-harness-action@v0.8.1"
+ },
+ {
+  "id": "S2-公司",
+  "match": "XIAOMI"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "reviewer-action@v0.1.1"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/YOURNAME"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "operator@example.invalid"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "hi@weshop.ai"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "bob@example.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "action@v3.15.0"
+ },
+ {
+  "id": "S3-内网IP",
+  "match": "10.0.0.5"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "hello@amruthpillai.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "2689458656@qq.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "canghe0818@gmail.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "t4wefan@qq.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "2801884530@qq.com"
+ },
+ {
+  "id": "S1-手机号",
+  "match": "15803216102"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "token=slack_bot_token)),"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "brooks-lint@v1.4.3"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "user@example.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "john@example.com"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "sk-xxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "davidyang042@gmail.com"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "token=TOKEN`).\\n\\n```json\\n{\\n"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "apiKey: ${OPENAI_API_KEY}"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "API_KEY=dev-api-key-001"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "business@tongflow.com"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "PWD:/workspace\\"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "longmanr307@gmail.com"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/alice"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "api_key: ${OPENAI_API_KEY}\\n\\nstorage:\\n"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "apiKey: process.env.MANAGED_AGENTS_API_KEY"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "teammate@acme.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "you@acme.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "jason@superdesign.dev"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "secret=<oauth-id>,injector=oauth\\"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "secret=<dev-id>,name=developer-token,format={secret}\\"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "agentkey@v1.0.0"
+ },
+ {
+  "id": "S3-内网IP",
+  "match": "10.0.0.1"
+ },
+ {
+  "id": "S3-内网IP",
+  "match": "10.0.0.2"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "apikey:\\nk8e-sandbox-cli"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "token:\\n\\n```bash\\ncurl"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "houyanchao@outlook.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "biz@tingly.dev"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/tingly"
+ },
+ {
+  "id": "S3-内网IP",
+  "match": "10.0.0.0"
+ },
+ {
+  "id": "S3-内网IP",
+  "match": "172.16.0.0"
+ },
+ {
+  "id": "S1-手机号",
+  "match": "13800138000"
+ },
+ {
+  "id": "S1-手机号",
+  "match": "13900139000"
+ },
+ {
+  "id": "S1-手机号",
+  "match": "13700137000"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "user1@example.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "user2@example.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "user3@example.com"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "api_key: sk-ant-...\\n"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "hyqi@tradey.dpdns.org"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "api_key:  YOUR_KEY\\n\\nembedding:\\n"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "api_key:  YOUR_KEY\\n"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "api_key: local\\n```\\n\\n再跑一次"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/taichuy"
+ },
+ {
+  "id": "S6-凭据",
+  "match": "api-key:<provider>`"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "me@example.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "test@example.com"
+ },
+ {
+  "id": "S3-内网IP",
+  "match": "192.168.1.11"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "pi-deepseek-anchor@v1.0.0"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "ad571@qq.co"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "ad571@qq.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "dsh-board@v0.1.0"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "git@ssh.github.com"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "dsh-screenshot-paste@v0.1.1"
+ },
+ {
+  "id": "S1-邮箱",
+  "match": "dsh-skill-authoring@v0.1.0"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/fanxiaokang"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/yuko"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/xxx"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/yejiming"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/icourt"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/kelthas"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/whaow"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/lbxc"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/benzhoupo"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/xiuyuaned"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/boom"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/royenheart"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/Administrator"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/acegent"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/Run"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/shawn"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/nathan"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/law"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/zhichao"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/AlexTam"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/ubuntu"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/junjian"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/home/lfu"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/bycall"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/fatatalia"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/Kether"
+ },
+ {
+  "id": "S5-个人路径",
+  "match": "/Users/baihaoran"
+ }
+]
