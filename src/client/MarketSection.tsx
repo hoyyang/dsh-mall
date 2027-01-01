@@ -27,7 +27,7 @@ import {
 } from '@deepseek-ai/dsh-client-ui-primitives'
 import {
   avatarColor, durationBetween, formatDownloads, formatStars, orderedCategories, pageItems,
-  relativeFromNow, visiblePlugins,
+  cardDescription, marketQueryFilter, relativeFromNow, visiblePlugins,
   type MarketEntry, type PluginKind, type Registry, type SortKey,
 } from './market-data.ts'
 import { storeLang } from './locales.ts'
@@ -610,7 +610,7 @@ const [sortDim, setSortDim] = useState<'stars' | 'today' | 'created' | 'download
   const categoryCounts = useMemo(() => {
     const per = new Map<string, number>()
     let all = 0
-    const needle = q.trim().toLowerCase()
+    const matches = marketQueryFilter(q, langChoice)
     for (const p of plugins) {
       if (scannedOnly && p.bundled !== true) continue
       if (skillOnly && p.hasSkill !== true) continue
@@ -620,15 +620,12 @@ const [sortDim, setSortDim] = useState<'stars' | 'today' | 'created' | 'download
       if (verifiedOnly && p.verified == null) continue
       if (installedOnly && !isInstalled(p)) continue
       if (favOnly && !isFav(p)) continue
-      if (needle !== '') {
-        const hay = (p.name + ' ' + p.owner + ' ' + p.description).toLowerCase()
-        if (!hay.includes(needle)) continue
-      }
+      if (!matches(p)) continue
       all += 1
       per.set(p.category, (per.get(p.category) ?? 0) + 1)
     }
     return { all, per }
-  }, [plugins, kind, curatedOnly, verifiedOnly, q, installedOnly, isInstalled, favOnly, isFav, scannedOnly, skillOnly])
+  }, [plugins, kind, curatedOnly, verifiedOnly, q, langChoice, installedOnly, isInstalled, favOnly, isFav, scannedOnly, skillOnly])
 
   // v1.7.53：编辑精选已移除（用户决定不需要该功能）。
 
@@ -711,8 +708,8 @@ const [sortDim, setSortDim] = useState<'stars' | 'today' | 'created' | 'download
   })()
   const scannedCount = useMemo(() => plugins.filter(p => p.bundled === true).length, [plugins])
   const list = useMemo(
-    () => visiblePlugins(plugins, { category: cat, kind, curatedOnly, verifiedOnly, installedOnly, favOnly, query: q, sort, sinceDays: 0, lang, scannedOnly, skillOnly }, isInstalled, isFav),
-    [plugins, cat, kind, curatedOnly, verifiedOnly, installedOnly, favOnly, q, sort, lang, isInstalled, isFav, scannedOnly, skillOnly],
+    () => visiblePlugins(plugins, { category: cat, kind, curatedOnly, verifiedOnly, installedOnly, favOnly, query: q, sort, sinceDays: 0, lang: langChoice, scannedOnly, skillOnly }, isInstalled, isFav),
+    [plugins, cat, kind, curatedOnly, verifiedOnly, installedOnly, favOnly, q, sort, langChoice, isInstalled, isFav, scannedOnly, skillOnly],
   )
   const totalPages = Math.max(1, Math.ceil(list.length / pageSize))
   const currentPage = Math.min(page, totalPages)
@@ -1855,13 +1852,7 @@ const [sortDim, setSortDim] = useState<'stars' | 'today' | 'created' | 'download
                           {disclosure != null && <span className="pcm-safety pcm-safety-disclosure" title={t('disclosureBadge')}>🛡 {t('disclosureBadge')}</span>}
                         </div>
                       )}
-                      <div className="pcm-desc">{(() => {
-                        // v1.7.53：打标简介优先（LLM 多语言一句话），其次索引 README.<lang> 首段，最后英文兜底
-                        const tagged = entry.tagDescriptions?.[langChoice]
-                        if (tagged !== undefined && tagged !== '') return tagged
-                        const d = langChoice !== 'en' && entry.descriptions?.[langChoice] ? entry.descriptions[langChoice] : entry.description
-                        return d === '' ? '—' : d
-                      })()}</div>
+                      <div className="pcm-desc">{cardDescription(entry, langChoice) || '—'}</div>
                       {/* v1.7.52/53：功能标签（zh 用中文标签、其余语言用英文标签兜底），≤3 个 */}
                       {(() => {
                         const tags = langChoice === 'zh' ? (entry.tagsZh ?? []) : ((entry.tagsEn ?? []).length > 0 ? entry.tagsEn : entry.tagsZh)

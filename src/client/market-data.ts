@@ -168,8 +168,30 @@ export interface ListQuery {
   skillOnly: boolean
 }
 
+/** The description on the card follows the content language, independent of the UI locale. */
+export function cardDescription(entry: MarketEntry, lang: string): string {
+  return entry.tagDescriptions?.[lang] || (lang !== 'en' && entry.descriptions?.[lang]) || entry.description
+}
+
+/** Normalize once per search and share the same predicate with category counts. */
+export function marketQueryFilter(query: string, lang: string): (entry: MarketEntry) => boolean {
+  const needle = query.trim().toLowerCase()
+  if (needle === '') return () => true
+  const topic = needle.replace(/\s+/g, '-')
+  const isPath = needle.includes('/')
+  return (entry) => {
+    if (entry.npm?.toLowerCase() === needle) return true
+    if (isPath && !entry.local && entry.owner && (entry.owner + '/' + entry.name).toLowerCase() === needle) return true
+    if (entry.topics?.includes(topic)) return true
+    const hay = (entry.name + ' ' + entry.owner + ' ' + entry.description).toLowerCase()
+    if (hay.includes(needle)) return true
+    const displayed = cardDescription(entry, lang)
+    return displayed !== entry.description && displayed.toLowerCase().includes(needle)
+  }
+}
+
 export function visiblePlugins(plugins: MarketEntry[], options: ListQuery, isInstalled?: (p: MarketEntry) => boolean, isFav?: (p: MarketEntry) => boolean): MarketEntry[] {
-  const needle = options.query.trim().toLowerCase()
+  const matches = marketQueryFilter(options.query, options.lang)
   const now = Date.now()
   const list = plugins.filter((p) => {
     if (options.category !== 'all' && p.category !== options.category) return false
@@ -188,11 +210,7 @@ export function visiblePlugins(plugins: MarketEntry[], options: ListQuery, isIns
       const pushed = Date.parse(p.pushed)
       if (Number.isNaN(pushed) || now - pushed > options.sinceDays * 86_400_000) return false
     }
-    if (needle !== '') {
-      const hay = (p.name + ' ' + p.owner + ' ' + p.description).toLowerCase()
-      if (!hay.includes(needle)) return false
-    }
-    return true
+    return matches(p)
   })
   const todayRank = (v: number | null): number => (v === null ? Number.NEGATIVE_INFINITY : v)
   const starRank = (v: number | null): number => (v === null ? Number.NEGATIVE_INFINITY : v)
