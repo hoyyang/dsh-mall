@@ -2740,8 +2740,27 @@ function storeT(key) {
 }
 //#endregion
 //#region src/client/market-data.ts
+/** The description on the card follows the content language, independent of the UI locale. */
+function cardDescription(entry, lang) {
+	return entry.tagDescriptions?.[lang] || lang !== "en" && entry.descriptions?.[lang] || entry.description;
+}
+/** Normalize once per search and share the same predicate with category counts. */
+function marketQueryFilter(query, lang) {
+	const needle = query.trim().toLowerCase();
+	if (needle === "") return () => true;
+	const topic = needle.replace(/\s+/g, "-");
+	const isPath = needle.includes("/");
+	return (entry) => {
+		if (entry.npm?.toLowerCase() === needle) return true;
+		if (isPath && !entry.local && entry.owner && (entry.owner + "/" + entry.name).toLowerCase() === needle) return true;
+		if (entry.topics?.includes(topic)) return true;
+		if ((entry.name + " " + entry.owner + " " + entry.description).toLowerCase().includes(needle)) return true;
+		const displayed = cardDescription(entry, lang);
+		return displayed !== entry.description && displayed.toLowerCase().includes(needle);
+	};
+}
 function visiblePlugins(plugins, options, isInstalled, isFav) {
-	const needle = options.query.trim().toLowerCase();
+	const matches = marketQueryFilter(options.query, options.lang);
 	const now = Date.now();
 	const list = plugins.filter((p) => {
 		if (options.category !== "all" && p.category !== options.category) return false;
@@ -2758,10 +2777,7 @@ function visiblePlugins(plugins, options, isInstalled, isFav) {
 			const pushed = Date.parse(p.pushed);
 			if (Number.isNaN(pushed) || now - pushed > options.sinceDays * 864e5) return false;
 		}
-		if (needle !== "") {
-			if (!(p.name + " " + p.owner + " " + p.description).toLowerCase().includes(needle)) return false;
-		}
-		return true;
+		return matches(p);
 	});
 	const todayRank = (v) => v === null ? Number.NEGATIVE_INFINITY : v;
 	const starRank = (v) => v === null ? Number.NEGATIVE_INFINITY : v;
@@ -4864,7 +4880,7 @@ function MarketSection(props) {
 	const categoryCounts = (0, react.useMemo)(() => {
 		const per = /* @__PURE__ */ new Map();
 		let all = 0;
-		const needle = q.trim().toLowerCase();
+		const matches = marketQueryFilter(q, langChoice);
 		for (const p of plugins) {
 			if (scannedOnly && p.bundled !== true) continue;
 			if (skillOnly && p.hasSkill !== true) continue;
@@ -4874,9 +4890,7 @@ function MarketSection(props) {
 			if (verifiedOnly && p.verified == null) continue;
 			if (installedOnly && !isInstalled(p)) continue;
 			if (favOnly && !isFav(p)) continue;
-			if (needle !== "") {
-				if (!(p.name + " " + p.owner + " " + p.description).toLowerCase().includes(needle)) continue;
-			}
+			if (!matches(p)) continue;
 			all += 1;
 			per.set(p.category, (per.get(p.category) ?? 0) + 1);
 		}
@@ -4890,6 +4904,7 @@ function MarketSection(props) {
 		curatedOnly,
 		verifiedOnly,
 		q,
+		langChoice,
 		installedOnly,
 		isInstalled,
 		favOnly,
@@ -4972,7 +4987,7 @@ function MarketSection(props) {
 		query: q,
 		sort,
 		sinceDays: 0,
-		lang,
+		lang: langChoice,
 		scannedOnly,
 		skillOnly
 	}, isInstalled, isFav), [
@@ -4985,7 +5000,7 @@ function MarketSection(props) {
 		favOnly,
 		q,
 		sort,
-		lang,
+		langChoice,
 		isInstalled,
 		isFav,
 		scannedOnly,
@@ -6793,12 +6808,7 @@ function MarketSection(props) {
 												}),
 												/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
 													className: "pcm-desc",
-													children: (() => {
-														const tagged = entry.tagDescriptions?.[langChoice];
-														if (tagged !== void 0 && tagged !== "") return tagged;
-														const d = langChoice !== "en" && entry.descriptions?.[langChoice] ? entry.descriptions[langChoice] : entry.description;
-														return d === "" ? "—" : d;
-													})()
+													children: cardDescription(entry, langChoice) || "—"
 												}),
 												(() => {
 													const tags = langChoice === "zh" ? entry.tagsZh ?? [] : (entry.tagsEn ?? []).length > 0 ? entry.tagsEn : entry.tagsZh;
